@@ -1,0 +1,22 @@
+name: cicd
+
+on:
+  push
+
+jobs:
+
+  ci-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: echo "Testing HTML"
+
+  cd-deploy:
+    needs: ci-test
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - run: echo "Deploying"
