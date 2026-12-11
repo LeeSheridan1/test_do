@@ -1,0 +1,17 @@
+name: lab9-basic-tests
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: chmod +x validate-data.sh
+
+      - run: ./validate-data.sh Bob 1234567890
